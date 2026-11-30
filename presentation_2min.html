@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Water Maroc — Pitch Hackathon 2 Minutes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --accent: #10b981;
+      --accent-dark: #059669;
+      --danger: #ef4444;
+      --amber: #f59e0b;
+      --dark: #0f172a;
+      --gray: #64748b;
+      --bg: #f8fafc;
+      --border: #e2e8f0;
+      --card-bg: #ffffff;
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 50% 15%, #1e293b 0%, #090e17 100%);
+      color: var(--dark);
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Deck Master Frame */
+    .deck-container {
+      width: 92vw;
+      max-width: 1120px;
+      height: 88vh;
+      max-height: 700px;
+      background: #ffffff;
+      border-radius: 26px;
+      box-shadow: 0 35px 80px rgba(0, 0, 0, 0.55);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Bar */
+    .deck-header {
+      padding: 16px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      background: #ffffff;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--dark);
+    }
+
+    .brand svg {
+      width: 24px;
+      height: 24px;
+      fill: var(--primary);
+    }
+
+    .brand-pill {
+      background: #e0f2fe;
+      color: var(--primary-dark);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .timer-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gray);
+      background: #f1f5f9;
+      padding: 6px 14px;
+      border-radius: 30px;
+    }
+
+    .timer-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 rgba(16, 185, 129, 0.6);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    /* Slides Content */
+    .slides-wrapper {
+      flex: 1;
+      position: relative;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 36px 54px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    /* Headlines */
+    .eyebrow {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .eyebrow::after {
+      content: "";
+      width: 24px;
+      height: 2px;
+      background: var(--primary);
+      opacity: 0.3;
+    }
+
+    h1 {
+      font-size: 2.15rem;
+      font-weight: 800;
+      line-height: 1.18;
+      color: var(--dark);
+      margin-bottom: 10px;
+      letter-spacing: -0.03em;
+    }
+
+    h1 span {
+      color: var(--primary);
+    }
+
+    .pitch-text {
+      font-size: 1.02rem;
+      color: #334155;
+      line-height: 1.5;
+      max-width: 900px;
+      margin-bottom: 20px;
+    }
+
+    /* Layout Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    /* Cards */
+    .card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: transform 0.2s ease;
+    }
+
+    .card.highlight {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+    }
+
+    .card.dark {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #1e293b;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+      margin-bottom: 4px;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-number.danger { color: var(--danger); }
+    .stat-number.success { color: var(--accent); }
+
+    .card-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 4px;
+    }
+
+    .card-desc {
+      font-size: 0.8rem;
+      color: var(--gray);
+      line-height: 1.4;
+    }
+
+    /* Illustration containers */
+    .illustration-box {
+      background: linear-gradient(145deg, #f0f9ff 0%, #e0f2fe 100%);
+      border: 1px solid #bae6fd;
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+    }
+
+    .illustration-box svg {
+      width: 100%;
+      max-height: 180px;
+    }
+
+    /* Hardware items grid */
+    .kit-visual {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+
+    .kit-icon-wrap {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      background: #e0f2fe;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+    }
+
+    .kit-icon-wrap svg {
+      width: 24px;
+      height: 24px;
+      fill: currentColor;
+    }
+
+    .kit-content h4 {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 2px;
+    }
+
+    .kit-content p {
+      font-size: 0.77rem;
+      color: var(--gray);
+      line-height: 1.35;
+    }
+
+    /* Highlight callout banners */
+    .punchline {
+      margin-top: 18px;
+      padding: 14px 20px;
+      background: #eff6ff;
+      border-left: 4px solid var(--primary);
+      border-radius: 0 14px 14px 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1e3a8a;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Q&A / Risk Drawer */
+    .risk-drawer {
+      margin-top: 14px;
+      background: #fffbeb;
+      border: 1px solid #fef3c7;
+      border-left: 4px solid var(--amber);
+      padding: 12px 18px;
+      border-radius: 0 12px 12px 0;
+      font-size: 0.83rem;
+      color: #92400e;
+      line-height: 1.45;
+    }
+
+    .risk-drawer strong {
+      color: #78350f;
+    }
+
+    /* Footer & Controls */
+    .deck-footer {
+      padding: 16px 36px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #ffffff;
+    }
+
+    .dots-nav {
+      display: flex;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 5px;
+      background: #cbd5e1;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .dot.active {
+      width: 32px;
+      background: var(--primary);
+    }
+
+    .btn-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--dark);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover {
+      background: #e2e8f0;
+    }
+
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn.primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .keys-hint {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.72rem;
+      color: #94a3b8;
+      pointer-events: none;
+    }
+
+    kbd {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.68rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="deck-container">
+    
+    <!-- Header -->
+    <header class="deck-header">
+      <div class="brand">
+        <svg viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+        Smart Water Maroc
+        <span class="brand-pill">Pitch Hackathon (2 min)</span>
+      </div>
+      <div class="timer-badge">
+        <span class="timer-dot"></span>
+        <span id="speechTime">00:00 - 00:30 (Slide 1)</span>
+      </div>
+    </header>
+
+    <!-- Slides Container -->
+    <main class="slides-wrapper">
+
+      <!-- SLIDE 1 : BRAHIM & LE PROBLÈME -->
+      <section class="slide active" id="slide-0">
+        <div class="eyebrow">0:00 - 0:30 • Le Problème</div>
+        <h1>L'irrigation à l'œil : <span>le problème n'est plus le tuyau</span></h1>
+        
+        <div class="grid-2">
+          <div>
+            <p class="pitch-text">
+              Chaque matin à Chtouka, <strong>Brahim décide à l'œil</strong>, comme son père : sur-pompage, facture électrique salée, et excès d'humidité qui fait germer le mildiou sur ses tomates.
+            </p>
+            <div class="grid-3" style="gap: 12px; margin-top: 10px;">
+              <div class="card">
+                <div class="stat-number danger">600 m³</div>
+                <div class="card-title">Eau / hab / an</div>
+                <div class="card-desc">vs 2 560 m³ en 1960. Stress extrême.</div>
+              </div>
+              <div class="card">
+                <div class="stat-number danger">-292 M m³</div>
+                <div class="card-title">Nappe du Souss</div>
+                <div class="card-desc">Déficit annuel irréversible.</div>
+              </div>
+              <div class="card">
+                <div class="stat-number">90%</div>
+                <div class="card-title">Pour l'agriculture</div>
+                <div class="card-desc">9 litres sur 10 au Maroc.</div>
+              </div>
+            </div>
+            <div class="punchline">
+              ⚡ 900 000 ha ont déjà le goutte-à-goutte : <strong>le vrai problème est la DÉCISION</strong>.
+            </div>
+          </div>
+
+          <!-- Illustration SVG Brahim & Crise de l'eau -->
+          <div class="illustration-box">
+            <svg viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Sol & Plantes -->
+              <rect x="20" y="140" width="280" height="40" rx="6" fill="#cbd5e1" opacity="0.5"/>
+              <path d="M40 140 Q 55 100 70 140" stroke="#ef4444" stroke-width="4" fill="none"/>
+              <path d="M55 110 Q 75 105 80 120" stroke="#ef4444" stroke-width="3" fill="none"/>
+              <!-- Tomate flétrie / mildiou -->
+              <circle cx="78" cy="125" r="8" fill="#f87171"/>
+              <circle cx="82" cy="122" r="3" fill="#7f1d1d"/>
+
+              <!-- Brahim silhouette pensif -->
+              <circle cx="160" cy="65" r="16" fill="#0284c7"/>
+              <path d="M140 135 C140 95, 180 95, 180 135 Z" fill="#0284c7"/>
+              <!-- Point d'interrogation sur décision -->
+              <text x="186" y="55" font-family="Plus Jakarta Sans" font-weight="800" font-size="28" fill="#f59e0b">?</text>
+              
+              <!-- Tuyau goutte-a-goutte existant qui fuit -->
+              <path d="M20 145 H300" stroke="#0f172a" stroke-width="5" stroke-dasharray="8 6"/>
+              <!-- Gouttes gaspillées -->
+              <path d="M220 152 Q220 162 216 166 Q220 172 224 166 Z" fill="#0284c7"/>
+              <path d="M250 152 Q250 162 246 166 Q250 172 254 166 Z" fill="#0284c7"/>
+              
+              <!-- Légende -->
+              <text x="160" y="190" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">
+                Goutte-à-goutte déjà installé — Décision manuelle et empirique
+              </text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2 : LA SOLUTION MATÉRIEL & AUTONOMIE -->
+      <section class="slide" id="slide-1">
+        <div class="eyebrow">0:30 - 1:00 • La Solution</div>
+        <h1>Smart Water Maroc : <span>Autonome, en Darija, sans Internet</span></h1>
+        <p class="pitch-text">
+          Un boîtier solaire qui décide seul dans le champ pour les <strong>5 à 50 ha et les 40 000 coopératives</strong> délaissées par les géants.
+        </p>
+
+        <!-- Illustration Schéma Architecture Matériel -->
+        <div class="grid-4" style="margin-bottom: 12px;">
+          
+          <div class="kit-visual">
+            <div class="kit-icon-wrap" style="background:#e0f2fe; color:#0284c7;">
+              <!-- Icon Capteur RS485 -->
+              <svg viewBox="0 0 24 24"><path d="M12 2a4 4 0 0 0-4 4v7a4 4 0 0 0 8 0V6a4 4 0 0 0-4-4zm-1 16.93V21h2v-2.07A7.003 7.003 0 0 0 19 12h-2a5 5 0 0 1-10 0H5a7.003 7.003 0 0 0 6 6.93z"/></svg>
+            </div>
+            <div class="kit-content">
+              <h4>1. Capteur RS485</h4>
+              <p>Humidité du sol, température et salinité en temps réel.</p>
+            </div>
+          </div>
+
+          <div class="kit-visual">
+            <div class="kit-icon-wrap" style="background:#fef3c7; color:#d97706;">
+              <!-- Icon Cerveau ESP32 -->
+              <svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zm2 2v8h12V8H6zm3 2h6v4H9z"/></svg>
+            </div>
+            <div class="kit-content">
+              <h4>2. Cerveau ESP32 + IA</h4>
+              <p>Calcule la FAO-56 hors ligne. Aucune dépendance au Cloud.</p>
+            </div>
+          </div>
+
+          <div class="kit-visual">
+            <div class="kit-icon-wrap" style="background:#d1fae5; color:#059669;">
+              <!-- Icon Vanne 12V -->
+              <svg viewBox="0 0 24 24"><path d="M12 4v4H7a3 3 0 0 0-3 3v2a3 3 0 0 0 3 3h5v4h2v-4h5a3 3 0 0 0 3-3v-2a3 3 0 0 0-3-3h-5V4h-2z"/></svg>
+            </div>
+            <div class="kit-content">
+              <h4>3. Électrovanne 12V</h4>
+              <p>S'ouvre et se ferme seule selon le besoin réel du sol.</p>
+            </div>
+          </div>
+
+          <div class="kit-visual">
+            <div class="kit-icon-wrap" style="background:#fce7f3; color:#db2777;">
+              <!-- Icon Voix Darija -->
+              <svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+            </div>
+            <div class="kit-content">
+              <h4>4. Alertes en Darija</h4>
+              <p>Prévention des maladies (mildiou) par alerte vocale directe.</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 3 Configurations réseaux du PDF -->
+        <div class="grid-3" style="gap: 12px; margin-top: 6px;">
+          <div class="card" style="padding: 12px 16px;">
+            <div class="card-title" style="color:var(--primary);">Zone A : Connectée 4G</div>
+            <div class="card-desc">Passerelle LoRaWAN 4G + WhatsApp & météo enrichie.</div>
+          </div>
+          <div class="card" style="padding: 12px 16px;">
+            <div class="card-title" style="color:var(--accent);">Zone B : Réseau Mobile</div>
+            <div class="card-desc">Module GSM intégré : SMS & appels vocaux enregistrés.</div>
+          </div>
+          <div class="card" style="padding: 12px 16px;">
+            <div class="card-title" style="color:#d97706;">Zone C : Blanche (0 réseau)</div>
+            <div class="card-desc">100% autonome : Horloge DS3231, Buzzer & Bluetooth local.</div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- SLIDE 3 : BUSINESS MODEL & RENTABILITÉ -->
+      <section class="slide" id="slide-2">
+        <div class="eyebrow">1:00 - 1:30 • Business Model & Chiffres</div>
+        <h1>Calé sur la récolte : <span>le client gagne plus qu'il ne paie</span></h1>
+        
+        <p class="pitch-text">
+          Abonnement saisonnier (600 à 1 200 DH payé à la vente) + location du kit (1 000 à 1 500 DH/an).
+        </p>
+
+        <div class="grid-3" style="margin-bottom: 12px;">
+          <div class="card highlight">
+            <div class="stat-number success">+9 000 DH / an</div>
+            <div class="card-title">Économie max par agriculteur</div>
+            <div class="card-desc">-20% d'eau et de facture d'électricité (5 ha, 2 kits).</div>
+          </div>
+
+          <div class="card">
+            <div class="stat-number">~4 200 DH / an</div>
+            <div class="card-title">Revenu moyen par exploitation</div>
+            <div class="card-desc">Abonnement + location (matériel amorti en 13 mois).</div>
+          </div>
+
+          <div class="card">
+            <div class="stat-number">2 330 DH</div>
+            <div class="card-title">Coût du kit de base (Prouvé)</div>
+            <div class="card-desc">Composants réels, transport et TVA 30% inclus.</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="punchline" style="margin-top: 0; background: #f0fdf4; border-color: var(--accent); color: #065f46;">
+            🤝 Le client est gagnant dès la 1ère récolte : <strong>le renouvellement est naturel</strong>.
+          </div>
+          <div class="card" style="padding: 14px 18px;">
+            <div class="card-title" style="color:var(--dark);">Seuil de rentabilité : ~100 exploitations</div>
+            <div class="card-desc">Pour 250–300 kDH de charges fixes, facilement captées via les coopératives.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4 : LE PILOTE 50 000 DH & GESTION DES RISQUES -->
+      <section class="slide" id="slide-3">
+        <div class="eyebrow">1:30 - 2:00 • Le Pilote & Clôture</div>
+        <h1>50 000 DH pour <span>prouver sur 10 fermes</span></h1>
+        
+        <div class="grid-2">
+          <div>
+            <div class="card" style="padding: 18px; margin-bottom: 12px;">
+              <div class="card-title" style="color: var(--primary); font-size: 1rem; margin-bottom: 8px;">
+                Budget de démarrage : 50 780 DH
+              </div>
+              <ul style="padding-left: 18px; font-size: 0.82rem; line-height: 1.7; color: var(--dark);">
+                <li><strong>12 kits de base</strong> (10 fermes pilotes + 2 secours) : 27 960 DH</li>
+                <li><strong>10 compteurs d'eau à impulsion</strong> (preuve objective) : 6 000 DH</li>
+                <li>Passerelle LoRaWAN 4G, modules GSM, prototypes : 16 820 DH</li>
+              </ul>
+            </div>
+
+            <!-- Risk Mitigation / Fournisseur Défaillant Question -->
+            <div class="risk-drawer">
+              <strong>Question investisseur (Fournisseur défaillant) :</strong>
+              <br>« Nous utilisons des composants standards et modulaires. Chaque composant possède <strong>au moins 2 fournisseurs dans 2 pays différents</strong> + 20-30% de stock de secours. Si un fournisseur lâche, bascule immédiate sans impacter l'agriculteur. »
+            </div>
+          </div>
+
+          <!-- Final Punch Callout -->
+          <div class="card dark" style="padding: 24px; text-align: center; justify-content: center;">
+            <div style="font-size: 0.75rem; text-transform: uppercase; color: #38bdf8; letter-spacing: 0.12em; font-weight: 800; margin-bottom: 12px;">
+              Conclusion
+            </div>
+            <p style="font-size: 1.25rem; font-weight: 800; line-height: 1.45; color: #ffffff; margin-bottom: 16px;">
+              « Petit investissement, grand marché, problème national : faites de chaque goutte d'eau un investissement. »
+            </p>
+            <div style="font-size: 0.85rem; color: #94a3b8;">
+              Smart Water Maroc — Hackathon 2026
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Footer Controls -->
+    <footer class="deck-footer">
+      <div class="dots-nav" id="dotsContainer"></div>
+
+      <div class="btn-group">
+        <button class="btn" id="prevBtn" onclick="changeSlide(-1)">← Précédent</button>
+        <button class="btn primary" id="nextBtn" onclick="changeSlide(1)">Suivant →</button>
+      </div>
+    </footer>
+
+    <div class="keys-hint">
+      Touchez <kbd>←</kbd> <kbd>→</kbd> ou <kbd>Espace</kbd>
+    </div>
+
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const dotsContainer = document.getElementById('dotsContainer');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const timerText = document.getElementById('speechTime');
+
+    const timingCues = [
+      "00:00 - 00:30 (Le Problème & Brahim)",
+      "00:30 - 01:00 (La Solution & Matériel)",
+      "01:00 - 01:30 (Business Model & Rentabilité)",
+      "01:30 - 02:00 (Pilote 50k & Risques)"
+    ];
+
+    let current = 0;
+
+    slides.forEach((_, i) => {
+      const dot = document.createElement('div');
+      dot.className = `dot ${i === 0 ? 'active' : ''}`;
+      dot.onclick = () => goTo(i);
+      dotsContainer.appendChild(dot);
+    });
+    const dots = document.querySelectorAll('.dot');
+
+    function render() {
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      dots.forEach((d, i) => d.classList.toggle('active', i === current));
+      timerText.innerText = timingCues[current];
+      prevBtn.style.visibility = current === 0 ? 'hidden' : 'visible';
+      nextBtn.innerText = current === slides.length - 1 ? 'Recommencer ↺' : 'Suivant →';
+    }
+
+    function changeSlide(delta) {
+      if (current === slides.length - 1 && delta === 1) {
+        current = 0;
+      } else {
+        current = Math.max(0, Math.min(slides.length - 1, current + delta));
+      }
+      render();
+    }
+
+    function goTo(idx) {
+      current = idx;
+      render();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        changeSlide(1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        changeSlide(-1);
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
