@@ -21,6 +21,7 @@ import requests as req
 
 import cv2
 import uvicorn
+from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request, UploadFile, File
 from fastapi.responses import StreamingResponse, HTMLResponse, JSONResponse, FileResponse
 
@@ -51,15 +52,6 @@ if GROQ_API_KEY:
     logger.info("Groq API Key loaded securely from environment / .env")
 else:
     logger.warning("GROQ_API_KEY not found in environment or .env")
-
-# ──────────────────────────────────────────────────────────────
-#  FastAPI Application
-# ──────────────────────────────────────────────────────────────
-app = FastAPI(
-    title="Sahra-Eye",
-    description="Laâyoune Smart City Edge AI Vision Engine",
-    version="1.0.0",
-)
 
 # ── Global State ─────────────────────────────────────────────
 engine: SahraEyeEngine = None          # type: ignore
@@ -104,9 +96,9 @@ def generate_mjpeg():
         time.sleep(0.033)  # ~30 fps cap
 
 
-# ── Lifecycle ────────────────────────────────────────────────
-@app.on_event("startup")
-async def startup_event():
+# ── Modern FastAPI Lifespan Handler ──────────────────────────
+@asynccontextmanager
+async def lifespan(app: FastAPI):
     global engine
     logger.info("Starting Sahra-Eye engine…")
     default_m1_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Elder heart atack.mp4")
@@ -115,12 +107,22 @@ async def startup_event():
     thread = threading.Thread(target=processing_loop, daemon=True)
     thread.start()
     logger.info(f"Engine running — dashboard at http://localhost:8000 (Source: {engine.source_name})")
+    try:
+        yield
+    finally:
+        if engine:
+            engine.release()
 
 
-@app.on_event("shutdown")
-async def shutdown_event():
-    if engine:
-        engine.release()
+# ──────────────────────────────────────────────────────────────
+#  FastAPI Application
+# ──────────────────────────────────────────────────────────────
+app = FastAPI(
+    title="Sahra-Eye",
+    description="Laâyoune Smart City Edge AI Vision Engine",
+    version="1.0.0",
+    lifespan=lifespan,
+)
 
 
 # ── API Endpoints ────────────────────────────────────────────
